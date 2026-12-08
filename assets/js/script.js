@@ -437,14 +437,36 @@
 
 //Memory leaks : Timers,Event listeners
 
-let count = 0;
-const int = setInterval(()=>{
-    if(count<10){
-        count++
-        console.log(count);
-    }
-    else{
-        clearInterval(int);
-        console.log("finished");
-    }
-},500)
+// let count = 0;
+// const int = setInterval(()=>{
+//     if(count<10){
+//         count++
+//         console.log(count);
+//     }
+//     else{
+//         clearInterval(int);
+//         console.log("finished");
+//     }
+// },500)
+
+
+//DOM ka code aur logic ka code alag rehna chaiya this is called Seperation of Concerns
+
+const btn = document.querySelector("button");
+const ul = document.querySelector("ul")
+
+function add(n1,n2){
+
+    return n1 + n2;
+
+}//Seperation of Concerns Logic
+
+
+btn.addEventListener("click",function(){
+    const num1=Math.floor(Math.random() * 10);
+    const num2=Math.floor(Math.random() * 10);
+    let result = add(num1+num2);
+    let li = document.createElement("li");
+    li.textContent=result;
+    ul.appendChild(li);
+})//Seperation of Concerns DOM
