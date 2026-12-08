@@ -402,12 +402,49 @@
 // })
 
 
-// Code Splitting with Dynamic Data
+// Code Splitting with Dynamic Data (INTRO LEVEL)
 
-const btn = document.querySelector("button");
+// const btn = document.querySelector("button");
 
-btn.addEventListener("click", async function () {
-    let heavy = await import("./heavy.js");
+// btn.addEventListener("click", async function () {
+//     let heavy = await import("./heavy.js");
 
-    heavy.veryheavy();
-})
+//     heavy.veryheavy();
+// })
+
+
+
+// <!-- Avoiding Unnecessary reflows and repaints -->
+
+// const ul =document.querySelector("ul");
+
+// for(let i=0;i<100;i++){
+//     const li = document.createElement("li");
+//     li.textContent=i;
+//     ul.appendChild(li);
+// }
+
+// const space = document.createDocumentFragment();
+
+// // for(let i=0;i<100;i++){
+// //     const li = document.createElement("li");
+// //     li.textContent=i;
+// //     space.appendChild(li);
+// // }
+
+// ul.appendChild(space);
+
+
+//Memory leaks : Timers,Event listeners
+
+let count = 0;
+const int = setInterval(()=>{
+    if(count<10){
+        count++
+        console.log(count);
+    }
+    else{
+        clearInterval(int);
+        console.log("finished");
+    }
+},500)
