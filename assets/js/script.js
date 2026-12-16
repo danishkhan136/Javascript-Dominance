@@ -452,21 +452,47 @@
 
 //DOM ka code aur logic ka code alag rehna chaiya this is called Seperation of Concerns
 
-const btn = document.querySelector("button");
-const ul = document.querySelector("ul")
+// const btn = document.querySelectour("button");
+// const ul = document.querySelector("ul")
 
-function add(n1,n2){
+// function add(n1,n2){
 
-    return n1 + n2;
+//     return n1 + n2;
 
-}//Seperation of Concerns Logic
+// }//Seperation of Concerns Logic
 
 
-btn.addEventListener("click",function(){
-    const num1=Math.floor(Math.random() * 10);
-    const num2=Math.floor(Math.random() * 10);
-    let result = add(num1+num2);
-    let li = document.createElement("li");
-    li.textContent=result;
-    ul.appendChild(li);
-})//Seperation of Concerns DOM
+// btn.addEventListener("click",function(){
+//     const num1=Math.floor(Math.random() * 10);
+//     const num2=Math.floor(Math.random() * 10);
+//     let result = add(num1+num2);
+//     let li = document.createElement("li");
+//     li.textContent=result;
+//     ul.appendChild(li);
+// })//Seperation of Concerns DOM
+
+
+
+
+// Customs utilities
+
+// CUSTOM MAP FUNCTION
+
+//map -> ek array ke top pe chalta hai and us array ke sabhi members us map function ke andar aate hai and map function ek naya array return karta hai and us naye array mein jo bhi map ne return kiya hoga wahi placed hota hai
+
+const arr = [1,2,3,4,5];
+
+function myMap (arr,callback){
+    let newarr = [];
+    for (let i = 0;i , arr.lenght; i++){
+        newarr.push(callback(arr[i],i.arr));
+    }
+    return newarr;
+}
+
+// let ans = myMap([1,2,3,4],(num) => num * 2);
+// console.log(ans);
+
+let ans = myMap(arr , function (val) {
+    return val * 2;
+})
