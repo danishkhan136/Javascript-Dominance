@@ -525,14 +525,64 @@
 
 // ACTUAL WAY TO MAKE COPY OF THE OBJECT
 
-let obj = {
-    name: "Danish",
-    age : 23
+// let obj = {
+//     name: "Danish",
+//     age : 23
+// }
+
+// var obj2={...obj}
+
+// obj2.name="wajahat";
+
+// console.log(obj);
+// console.log(obj2);
+
+
+// NESTED COPY
+
+var obj ={
+    name : "Danish",
+    age : 23,
+
+    social : {
+        
+        facebook : {
+
+            ac1: "someone1@gmial.com",
+            ac2: "someone2@gmail.com"
+
+        },
+
+        twitter : {
+
+            free : {
+
+                ac1: "someone1@gmial.com",
+
+            },
+            paid : {
+
+                ac1: "someone1@gmial.com",
+
+            }
+
+
+        }
+    }
 }
 
-var obj2={...obj}
-
-obj2.name="wajahat";
+var obj2 = {...obj}
 
 console.log(obj);
 console.log(obj2);
+
+obj2.social.facebook.ac1 = "somewhere@gmail.com";
+
+console.log(obj.social.facebook.ac1);
+console.log(obj2.social.facebook.ac1);
+
+// it get confuse in nested object and do pointing to obj(a) reference and this is called shallow copy 
+
+// shallow copy hota hai jab aap kisi object ko copy karein with Object.assign ke through ya fir sperad operator ka through ,
+// in dono hi cases mein top level props to copy ho jaati hai par kisi bhi nested object ki properties copy hone ji jagah
+// fir se reference pass kar deti hai
