@@ -480,19 +480,59 @@
 
 //map -> ek array ke top pe chalta hai and us array ke sabhi members us map function ke andar aate hai and map function ek naya array return karta hai and us naye array mein jo bhi map ne return kiya hoga wahi placed hota hai
 
-const arr = [1,2,3,4,5];
+// const arr = [1,2,3,4,5];
 
-function myMap (arr,callback){
-    let newarr = [];
-    for (let i = 0;i < arr.lenght; i++){
-        newarr.push(callback(arr[i],i,arr));
-    }
-    return newarr;
+// function myMap (arr,callback){
+//     let newarr = [];
+//     for (let i = 0;i < arr.lenght; i++){
+//         newarr.push(callback(arr[i],i,arr));
+//     }
+//     return newarr;
+// }
+
+// // let ans = myMap([1,2,3,4],(num) => num * 2);
+// // console.log(ans);
+
+// let ans = myMap(arr , function (val) {
+//     return val * 2;
+// })
+
+
+
+// SHALLOW COPY AND DEEP COPY
+
+// let obj = {
+//     name: "Danish",
+//     age : 23
+// }
+
+// let obj2 = obj;
+
+// obj(a) jab ap na ais ka copy bana ka lia ais ko obj2(b) ma save to kia lakin bajai aus ki copy bana kaa obj2(b) (a) 
+// ki taraf point karna laga
+
+// (b) ka pas khud ki koi value nahi hai jab bhi (b) bol raha hain to b bhi (a) ki value ko point kar raha hai abhi
+
+// console.log(obj);
+// console.log(obj2);
+
+// obj2.name="wajahat";
+
+// console.log(obj);
+// console.log(obj2);
+
+// object are reference type they never do a real copy they make a reference copy
+
+// ACTUAL WAY TO MAKE COPY OF THE OBJECT
+
+let obj = {
+    name: "Danish",
+    age : 23
 }
 
-// let ans = myMap([1,2,3,4],(num) => num * 2);
-// console.log(ans);
+var obj2={...obj}
 
-let ans = myMap(arr , function (val) {
-    return val * 2;
-})
+obj2.name="wajahat";
+
+console.log(obj);
+console.log(obj2);
