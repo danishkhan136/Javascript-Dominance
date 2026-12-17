@@ -484,8 +484,8 @@ const arr = [1,2,3,4,5];
 
 function myMap (arr,callback){
     let newarr = [];
-    for (let i = 0;i , arr.lenght; i++){
-        newarr.push(callback(arr[i],i.arr));
+    for (let i = 0;i < arr.lenght; i++){
+        newarr.push(callback(arr[i],i,arr));
     }
     return newarr;
 }
