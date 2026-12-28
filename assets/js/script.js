@@ -704,3 +704,11 @@
 //     console.log("c");
 // }
 // c();
+
+
+// WEB APIS
+// console setInterval setTimeout alert prompt
+// JS ka part nahi hota hai
+
+// JS ka kuch function Browser ki taraf sa milta hain
+// aun function ko ham web API ketha hain
