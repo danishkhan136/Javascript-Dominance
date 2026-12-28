@@ -593,7 +593,51 @@
 
 //Method 1
 
-var obj ={
+// var obj ={
+//     name : "Danish",
+//     age : 23,
+
+//     social : {
+        
+//         facebook : {
+
+//             ac1: "someone1@gmial.com",
+//             ac2: "someone2@gmail.com"
+
+//         },
+
+//         twitter : {
+
+//             free : {
+
+//                 ac1: "someone1@gmial.com",
+
+//             },
+//             paid : {
+
+//                 ac1: "someone1@gmial.com",
+
+//             }
+
+
+//         }
+//     }
+// }
+
+// var b = JSON.parse(JSON.stringify(obj))
+
+// b.social.facebook.ac1 = "somewhere2@gmail.com"
+
+// console.log(obj.social.facebook.ac1);
+// console.log(b.social.facebook.ac1);
+
+//because it become string so it can not be reference and it became premitive
+
+//Method 2 
+
+// DEEP COPY THROUGH RECURRSION
+
+var userinfo ={
     name : "Danish",
     age : 23,
 
@@ -624,11 +668,19 @@ var obj ={
     }
 }
 
-var b = JSON.parse(JSON.stringify(obj))
+function makeDeepCopy(obj){
+    if (typeof obj !== 'object' || obj === null){
+        return obj
+    }
 
-b.social.facebook.ac1 = "somewhere2@gmail.com"
+    var copiedval = Array.isArray(obj) ? [] : {};
+    var keys = Object.keys(obj);
 
-console.log(obj.social.facebook.ac1);
-console.log(b.social.facebook.ac1);
+    for(var i = 0; i<keys.length; i++){
+        copiedval[keys[i]]= makeDeepCopy(obj[keys[i]]);
+    }
 
-//because it become string so it can not be reference and it became premitive
+    return copiedval;
+}
+
+var copy = makeDeepCopy(userinfo)
