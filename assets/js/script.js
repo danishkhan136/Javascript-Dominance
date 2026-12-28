@@ -712,3 +712,63 @@
 
 // JS ka kuch function Browser ki taraf sa milta hain
 // aun function ko ham web API ketha hain
+
+
+// EVENT LOOP
+
+
+// The Event Loop is a built-in mechanism in JavaScript that allows it to perform non-blocking, asynchronous 
+// operations despite being single-threaded.
+
+// Because JavaScript can only execute one piece of code at a time, the Event Loop acts like a traffic controller. It 
+// constantly monitors the Call Stack and the Callback Queues, pushing waiting asynchronous tasks onto the Call Stack only 
+// when the stack is completely empty.
+
+
+// How the Event Loop Works (The 4 Key Parts)
+
+// To understand the Event Loop, it helps to know the four main pieces working together behind the scenes:
+
+// 1. Call Stack: Where JavaScript executes code line by line (Last-In, First-Out). Only one function runs here at a time.
+
+// 2. Web APIs (or Node APIs): Browser/environment features (like setTimeout, fetch, or DOM events) that handle time-consuming 
+// tasks in the background so the Call Stack doesn't freeze.
+
+// 3. Queues: Holding areas for callbacks ready to run once the background task finishes. There are two main types:
+// 	• Microtask Queue (High Priority): Holds Promises (.then, .catch, async/await) and queueMicrotask.
+// 	• Macrotask / Callback Queue (Normal Priority): Holds setTimeout, setInterval, and UI events.
+
+// 4. The Event Loop: The continuous loop that checks: "Is the Call Stack empty?" If yes, it empties the Microtask Queue first, 
+// then moves tasks from the Macrotask Queue into the Call Stack one by one.
+
+// console.log("1. Start");
+
+// setTimeout(() => {
+//   console.log("2. Timeout (Macrotask)");
+// }, 0);
+
+// Promise.resolve().then(() => {
+//   console.log("3. Promise (Microtask)");
+// });
+
+// console.log("4. End");
+
+
+
+// Step-by-Step Execution
+
+// • Step 1: console.log("1. Start") enters the Call Stack, prints immediately, and leaves.
+
+// • Step 2: setTimeout enters the Call Stack. Its 0ms timer is handed off to the Web APIs. Even with 0ms, its callback 
+// is placed in the Macrotask Queue to wait.
+
+// • Step 3: Promise.resolve().then(...) runs. Because it is a Promise, its callback goes straight into the 
+// high-priority Microtask Queue.
+
+// • Step 4: console.log("4. End") enters the Call Stack, prints immediately, and leaves.
+
+// • Step 5 (Event Loop takes over): The Call Stack is now empty. The Event Loop checks the Microtask Queue first, moves the 
+// Promise callback to the Call Stack, and prints 3. Promise (Microtask).
+
+// • Step 6: With both the Call Stack and Microtask Queue empty, the Event Loop finally moves the setTimeout callback from the 
+// Macrotask Queue to the Call Stack, printing 2. Timeout (Macrotask).
