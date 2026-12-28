@@ -637,50 +637,70 @@
 
 // DEEP COPY THROUGH RECURRSION
 
-var userinfo ={
-    name : "Danish",
-    age : 23,
+// var userinfo ={
+//     name : "Danish",
+//     age : 23,
 
-    social : {
+//     social : {
         
-        facebook : {
+//         facebook : {
 
-            ac1: "someone1@gmial.com",
-            ac2: "someone2@gmail.com"
+//             ac1: "someone1@gmial.com",
+//             ac2: "someone2@gmail.com"
 
-        },
+//         },
 
-        twitter : {
+//         twitter : {
 
-            free : {
+//             free : {
 
-                ac1: "someone1@gmial.com",
+//                 ac1: "someone1@gmial.com",
 
-            },
-            paid : {
+//             },
+//             paid : {
 
-                ac1: "someone1@gmial.com",
+//                 ac1: "someone1@gmial.com",
 
-            }
+//             }
 
 
-        }
-    }
-}
+//         }
+//     }
+// }
 
-function makeDeepCopy(obj){
-    if (typeof obj !== 'object' || obj === null){
-        return obj
-    }
+// function makeDeepCopy(obj){
+//     if (typeof obj !== 'object' || obj === null){
+//         return obj
+//     }
 
-    var copiedval = Array.isArray(obj) ? [] : {};
-    var keys = Object.keys(obj);
+//     var copiedval = Array.isArray(obj) ? [] : {};
+//     var keys = Object.keys(obj);
 
-    for(var i = 0; i<keys.length; i++){
-        copiedval[keys[i]]= makeDeepCopy(obj[keys[i]]);
-    }
+//     for(var i = 0; i<keys.length; i++){
+//         copiedval[keys[i]]= makeDeepCopy(obj[keys[i]]);
+//     }
 
-    return copiedval;
-}
+//     return copiedval;
+// }
 
-var copy = makeDeepCopy(userinfo)
+// var copy = makeDeepCopy(userinfo)
+
+
+// Call Stack (Execution Stack)
+
+// JS single-threaded hai --> ek time par ek hi kaam karta hai // ais ko tum synchronous bhi keh sakta hoo
+// Jab tum function call karte ho --> wo stack ke top pe chala jata hai.
+//Function complete hone ke baad stack se nikal  jata hai (pop ho jata hai).
+
+// function a(){
+//     console.log("a");
+// }
+// function b(){
+//     a();
+//     console.log("b");
+// }
+// function c(){
+//     b();
+//     console.log("c");
+// }
+// c();
